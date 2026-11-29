@@ -1,5 +1,5 @@
 # CarsonOS-Ubuntu
-# why should ubuntu be a bloat os?
+why should ubuntu be a bloat os?
 CarsonOS-Ubuntu is the Ubuntu LTS edition of CarsonOS.
 
 ## Build target
