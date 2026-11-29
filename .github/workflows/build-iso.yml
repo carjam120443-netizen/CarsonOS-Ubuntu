@@ -27,9 +27,20 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build in Ubuntu 26.04 environment
+        shell: bash
         run: |
+          set -Eeuo pipefail
           mkdir -p "${{ github.workspace }}/dist"
+
+          # livecd-rootfs uses overlay mounts for layered chroot passes.
+          # Keep its build tree on a Docker volume rather than the container's
+          # overlay-backed writable layer to avoid nested overlay mount errors.
+          BUILD_VOLUME="carsonos-build-${GITHUB_RUN_ID}"
+          docker volume create "$BUILD_VOLUME" >/dev/null
+          trap 'docker volume rm "$BUILD_VOLUME" >/dev/null 2>&1 || true' EXIT
+
           docker run --rm --privileged \
+            --mount "type=volume,source=$BUILD_VOLUME,target=/build" \
             -v "${{ github.workspace }}:/workspace" \
             -w /workspace \
             ubuntu:26.04 \
