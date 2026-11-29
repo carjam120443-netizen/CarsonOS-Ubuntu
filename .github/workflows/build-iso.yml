@@ -1,0 +1,56 @@
+name: Build CarsonOS-Ubuntu ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/build-iso.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carsonos-ubuntu-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Ubuntu 26.04.1 Cinnamon installer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build in Ubuntu 26.04 environment
+        run: |
+          mkdir -p "${{ github.workspace }}/dist"
+          docker run --rm --privileged \
+            -v "${{ github.workspace }}:/workspace" \
+            -w /workspace \
+            ubuntu:26.04 \
+            bash -Eeuo pipefail -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update
+              apt-get install -y --no-install-recommends \
+                ca-certificates \
+                livecd-rootfs \
+                squashfs-tools \
+                xorriso
+              bash scripts/build-iso.sh
+            '
+
+      - name: Upload ISO and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarsonOS-Ubuntu-26.04.1-amd64
+          path: |
+            dist/CarsonOS-Ubuntu-26.04.1-amd64.iso
+            dist/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
