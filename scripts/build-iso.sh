@@ -21,6 +21,37 @@ echo "==> Configuring Ubuntu Cinnamon ${suite} (${arch})"
 /usr/share/livecd-rootfs/live-build/auto/clean
 /usr/share/livecd-rootfs/live-build/auto/config
 
+# Install CarsonOS artwork and set the system-wide Cinnamon/GNOME defaults.
+readonly wallpaper_source="/workspace/artwork/carsonos-ubuntu-wallpaper.svg"
+readonly chroot_includes="$build_root/config/includes.chroot"
+readonly chroot_hooks="$build_root/config/hooks/normal"
+install -D -m 0644 "$wallpaper_source" \
+  "$chroot_includes/usr/share/backgrounds/carsonos/carsonos-ubuntu-wallpaper.svg"
+
+install -D -m 0644 /dev/stdin "$chroot_includes/etc/dconf/profile/user" <<'EOF'
+user-db:user
+system-db:local
+EOF
+
+install -D -m 0644 /dev/stdin "$chroot_includes/etc/dconf/db/local.d/00-carsonos-background" <<'EOF'
+[org/cinnamon/desktop/background]
+picture-uri='file:///usr/share/backgrounds/carsonos/carsonos-ubuntu-wallpaper.svg'
+picture-options='zoom'
+
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/carsonos/carsonos-ubuntu-wallpaper.svg'
+picture-uri-dark='file:///usr/share/backgrounds/carsonos/carsonos-ubuntu-wallpaper.svg'
+picture-options='zoom'
+EOF
+
+install -D -m 0755 /dev/stdin "$chroot_hooks/0100-carsonos-update-dconf.hook.chroot" <<'EOF'
+#!/bin/sh
+set -eu
+if command -v dconf >/dev/null 2>&1; then
+  dconf update
+fi
+EOF
+
 echo "==> Building live installer image"
 /usr/share/livecd-rootfs/live-build/auto/build
 
