@@ -21,7 +21,7 @@ The image build uses Ubuntu's `livecd-rootfs` tooling and the Ubuntu Cinnamon im
 3. Choose **Run workflow** and start the build.
 4. When it finishes, download the ISO and SHA-256 checksum from the workflow's Artifacts.
 
-The build currently produces a clean Ubuntu Cinnamon-based image under the CarsonOS-Ubuntu artifact name. CarsonOS-specific artwork, branding, and additional package choices will be layered on after the base image pipeline is validated.
+The build includes the custom CarsonOS-Ubuntu wallpaper at `/usr/share/backgrounds/carsonos/carsonos-ubuntu-wallpaper.svg` and configures it as the default background for Cinnamon and GNOME sessions. The wallpaper source lives in `artwork/` and is included automatically in ISO builds.
 
 ## Safety
 
