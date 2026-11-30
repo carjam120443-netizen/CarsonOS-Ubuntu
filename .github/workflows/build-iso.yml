@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "artwork/**"
       - ".github/workflows/build-iso.yml"
       - "README.md"
 
