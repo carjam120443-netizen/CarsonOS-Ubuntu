@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d20"/>
+      <stop offset=".48" stop-color="#101b3b"/>
+      <stop offset="1" stop-color="#071e2b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#27d7c2" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#27d7c2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#273b66"/>
+      <stop offset="1" stop-color="#101d39"/>
+    </linearGradient>
+    <linearGradient id="ridge2" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b6070"/>
+      <stop offset="1" stop-color="#10263d"/>
+    </linearGradient>
+    <linearGradient id="ridge3" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#163f56"/>
+      <stop offset="1" stop-color="#09182d"/>
+    </linearGradient>
+    <pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96 0H0V96" fill="none" stroke="#8bded8" stroke-opacity=".07" stroke-width="2"/>
+      <circle cx="0" cy="0" r="3" fill="#8bded8" fill-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#sky)"/>
+  <ellipse cx="2800" cy="650" rx="1050" ry="900" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#grid)" opacity=".52"/>
+  <g fill="none" stroke="#5fe2d0" stroke-opacity=".22">
+    <circle cx="2800" cy="650" r="470" stroke-width="3"/>
+    <circle cx="2800" cy="650" r="600" stroke-width="2" stroke-dasharray="12 24"/>
+    <circle cx="2800" cy="650" r="760" stroke-width="2" stroke-dasharray="3 28"/>
+    <path d="M2100 650H3500M2800 -50V1350" stroke-opacity=".12" stroke-width="2"/>
+  </g>
+  <g fill="#b8fff4">
+    <circle cx="2800" cy="180" r="7"/><circle cx="3260" cy="650" r="6"/>
+    <circle cx="2390" cy="980" r="5"/><circle cx="3010" cy="1190" r="8"/>
+    <circle cx="1900" cy="420" r="5"/><circle cx="350" cy="540" r="4"/>
+  </g>
+  <path d="M0 1480 420 1110 690 1300 1130 780 1510 1190 1900 820 2260 1190 2670 720 3070 1120 3440 850 3840 1210V2160H0Z" fill="url(#ridge1)"/>
+  <path d="m0 1630 520-330 350 250 490-420 360 340 470-310 440 300 390-400 400 360 420-270v1010H0Z" fill="url(#ridge2)" opacity=".94"/>
+  <path d="m0 1780 520-260 440 260 430-310 390 260 510-350 430 300 420-230 700 310v400H0Z" fill="url(#ridge3)"/>
+  <g fill="none" stroke="#69e3d3" stroke-opacity=".34" stroke-width="4">
+    <path d="m420 1110 270 190 440-520 380 410 390-370 360 370 410-470 400 400 370-270"/>
+    <path d="m520 1300 350 250 490-420 360 340 470-310 440 300 390-400 400 360"/>
+  </g>
+  <g transform="translate(250 1640)">
+    <path d="M0 0H370" stroke="#5fe2d0" stroke-width="8" stroke-linecap="round"/>
+    <text x="0" y="150" fill="#f1fbff" font-family="DejaVu Sans, sans-serif" font-size="112" font-weight="700" letter-spacing="18">CARSONOS</text>
+    <text x="5" y="225" fill="#8dbbc8" font-family="DejaVu Sans, sans-serif" font-size="34" letter-spacing="11">UBUNTU EDITION</text>
+  </g>
+  <g fill="none" stroke="#6ce5d6" stroke-opacity=".6" stroke-width="5">
+    <path d="M3500 1640h110m-55-55v110"/>
+    <path d="M3500 1730h220" stroke-opacity=".2"/>
+  </g>
+  <rect x="3" y="3" width="3834" height="2154" fill="none" stroke="#6ce5d6" stroke-opacity=".16" stroke-width="6"/>
+</svg>
