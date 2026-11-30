@@ -25,6 +25,10 @@ echo "==> Configuring Ubuntu Cinnamon ${suite} (${arch})"
 readonly wallpaper_source="/workspace/artwork/carsonos-ubuntu-wallpaper.svg"
 readonly chroot_includes="$build_root/config/includes.chroot"
 readonly chroot_hooks="$build_root/config/hooks/normal"
+install -D -m 0644 /dev/stdin "$build_root/config/package-lists/carsonos-wallpaper.list.chroot" <<'EOF'
+dconf-cli
+EOF
+
 install -D -m 0644 "$wallpaper_source" \
   "$chroot_includes/usr/share/backgrounds/carsonos/carsonos-ubuntu-wallpaper.svg"
 
